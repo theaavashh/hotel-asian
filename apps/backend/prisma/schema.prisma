@@ -1,0 +1,603 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String                @id @default(cuid())
+  email                String                @unique
+  password             String
+  firstName            String
+  lastName             String
+  role                 UserRole              @default(USER)
+  phone                String?
+  avatar               String?
+  isActive             Boolean               @default(true)
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  addresses            Address[]
+  bookings             Booking[]
+  notificationSettings NotificationSettings?
+  payments             Payment[]
+  reviews              Review[]
+  preferences          UserPreference?
+  blogs                Blog[]
+  roomCategoryReviews  RoomCategoryReview[]
+
+  @@map("users")
+}
+
+model Hotel {
+  id           String         @id @default(cuid())
+  name         String
+  description  String
+  address      String
+  city         String
+  country      String
+  zipCode      String
+  phone        String
+  email        String
+  website      String?
+  rating       Float          @default(0)
+  totalReviews Int            @default(0)
+  isActive     Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  bookings     Booking[]
+  amenities    HotelAmenity[]
+  images       HotelImage[]
+  reviews      Review[]
+  rooms        Room[]
+
+  @@map("hotels")
+}
+
+model Room {
+  id             String        @id @default(cuid())
+  hotelId        String
+  roomCategoryId String?
+  name           String
+  description    String
+  type           RoomType
+  capacity       Int
+  price          Decimal       @db.Decimal(10, 2)
+  discount       Decimal?      @db.Decimal(5, 2)
+  isAvailable    Boolean       @default(true)
+  isActive       Boolean       @default(true)
+  amenities      String[]      @default([])
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  bookings       Booking[]
+  reviews        Review[]
+  roomAmenities  RoomAmenity[]
+  images         RoomImage[]
+  hotel          Hotel         @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  roomCategory   RoomCategory? @relation(fields: [roomCategoryId], references: [id])
+
+  @@map("rooms")
+}
+
+model Amenity {
+  id             String         @id @default(cuid())
+  name           String         @unique
+  description    String?
+  icon           String?
+  category       String
+  isActive       Boolean        @default(true)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  hotelAmenities HotelAmenity[]
+  roomAmenities  RoomAmenity[]
+
+  @@map("amenities")
+}
+
+model HotelAmenity {
+  id        String  @id @default(cuid())
+  hotelId   String
+  amenityId String
+  amenity   Amenity @relation(fields: [amenityId], references: [id], onDelete: Cascade)
+  hotel     Hotel   @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@unique([hotelId, amenityId])
+  @@map("hotel_amenities")
+}
+
+model RoomAmenity {
+  id        String  @id @default(cuid())
+  roomId    String
+  amenityId String
+  amenity   Amenity @relation(fields: [amenityId], references: [id], onDelete: Cascade)
+  room      Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, amenityId])
+  @@map("room_amenities")
+}
+
+model HotelImage {
+  id        String   @id @default(cuid())
+  hotelId   String
+  url       String
+  alt       String?
+  isPrimary Boolean  @default(false)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  hotel     Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@map("hotel_images")
+}
+
+model RoomImage {
+  id        String   @id @default(cuid())
+  roomId    String
+  url       String
+  alt       String?
+  category  String   @default("Other")
+  isPrimary Boolean  @default(false)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@map("room_images")
+}
+
+model Booking {
+  id              String        @id @default(cuid())
+  userId          String
+  hotelId         String
+  roomId          String
+  checkIn         DateTime
+  checkOut        DateTime
+  guests          Int
+  totalAmount     Decimal       @db.Decimal(10, 2)
+  status          BookingStatus @default(PENDING)
+  specialRequests String?
+  isCancelled     Boolean       @default(false)
+  cancelledAt     DateTime?
+  cancelledBy     String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  hotel           Hotel         @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  room            Room          @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  payments        Payment[]
+  reviews         Review[]
+
+  @@map("bookings")
+}
+
+model Payment {
+  id              String        @id @default(cuid())
+  userId          String
+  bookingId       String
+  amount          Decimal       @db.Decimal(10, 2)
+  currency        String        @default("USD")
+  method          PaymentMethod
+  status          PaymentStatus @default(PENDING)
+  stripePaymentId String?
+  description     String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  booking         Booking       @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("payments")
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  userId     String
+  hotelId    String
+  roomId     String?
+  bookingId  String?
+  rating     Int
+  comment    String?
+  isVerified Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  booking    Booking? @relation(fields: [bookingId], references: [id])
+  hotel      Hotel    @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  room       Room?    @relation(fields: [roomId], references: [id])
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("reviews")
+}
+
+model Address {
+  id        String      @id @default(cuid())
+  userId    String
+  type      AddressType
+  street    String
+  city      String
+  state     String
+  country   String
+  zipCode   String
+  isDefault Boolean     @default(false)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("addresses")
+}
+
+model UserPreference {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  language  String   @default("en")
+  currency  String   @default("USD")
+  timezone  String   @default("UTC")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+model NotificationSettings {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  email     Boolean  @default(true)
+  sms       Boolean  @default(false)
+  push      Boolean  @default(true)
+  marketing Boolean  @default(false)
+  booking   Boolean  @default(true)
+  payment   Boolean  @default(true)
+  review    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("notification_settings")
+}
+
+model SiteSettings {
+  id                 String   @id @default(cuid())
+  companyName        String
+  companyDescription String
+  email              String
+  phone              String
+  address            String
+  city               String
+  country            String
+  zipCode            String
+  website            String?
+  facebook           String?
+  instagram          String?
+  twitter            String?
+  linkedin           String?
+  workingHours       String
+  timezone           String
+  currency           String
+  logo               String?
+  favicon            String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+model RoomCategory {
+  id                    String                @id @default(cuid())
+  title                 String
+  description          String
+  shortDescription     String?
+  numberOfBeds         Int?
+  bedType              String[]              @default([]) // ["1 King Bed", "2 Twin Beds"]
+  squareFeet           Int?
+  maxOccupancy         Int?                  @default(2)
+  minStay              Int?                  @default(1)
+  maxStay              Int?                  @default(30)
+  
+  // Pricing Information
+  basePrice            Decimal               @db.Decimal(10, 2)
+  weekendPrice         Decimal?              @db.Decimal(10, 2)
+  holidayPrice         Decimal?              @db.Decimal(10, 2)
+  seasonalPricing      Json?                // Flexible pricing for different seasons
+  currency             String?               @default("USD")
+  
+  // Room Features
+  roomFeatures         String[]              @default([]) // ["Mountain View", "Balcony", "Ocean View"]
+  roomStyle            String?               // "Modern", "Traditional", "Luxury"
+  floorNumber          Int?
+  hasElevator         Boolean               @default(false)
+  isWheelchairAccessible Boolean            @default(false)
+  
+  // Bathroom Information
+  bathroomType         String?               @default("Private") // "Private", "Shared", "En-suite"
+  numberOfBathrooms    Int?                  @default(1)
+  bathroomFeatures     String[]              @default([]) // ["Rain Shower", "Bathtub", "Bidet"]
+  
+  // Kitchen & Dining
+  hasKitchen           Boolean               @default(false)
+  kitchenFeatures      String[]              @default([]) // ["Refrigerator", "Microwave", "Coffee Maker"]
+  diningArea           Boolean               @default(false)
+  
+  // Entertainment & Technology
+  entertainment        String[]              @default([]) // ["TV", "Netflix", "Sound System"]
+  wifi                 Boolean               @default(true)
+  wifiSpeed            String?               // "High-speed", "Standard"
+  workspace            Boolean               @default(false)
+  
+  // Climate Control
+  airConditioning      Boolean               @default(true)
+  heating              Boolean               @default(true)
+  climateControl       String?               // "Individual", "Central"
+  
+  // Safety & Security
+  safetyFeatures       String[]              @default([]) // ["Smoke Detector", "Fire Extinguisher", "Safe"]
+  securityFeatures     String[]              @default([]) // ["24/7 Security", "CCTV", "Key Card Access"]
+  
+  // Accessibility
+  accessibilityFeatures String[]             @default([]) // ["Wheelchair Ramp", "Grab Bars", "Wide Doorways"]
+  
+  // Policies
+  checkInTime          String?               @default("15:00") // 24-hour format
+  checkOutTime         String?               @default("11:00")
+  earlyCheckIn         Boolean               @default(false)
+  lateCheckOut         Boolean               @default(false)
+  smokingPolicy        String?               @default("No Smoking") // "No Smoking", "Smoking Allowed", "Designated Areas"
+  petPolicy            String?               @default("No Pets") // "No Pets", "Pets Allowed", "Service Animals Only"
+  partyPolicy          String?               @default("No Parties") // "No Parties", "Quiet Hours", "Events Allowed"
+  
+  // Cancellation & Booking
+  cancellationPolicy   String?               @default("Flexible") // "Flexible", "Moderate", "Strict", "Non-refundable"
+  instantBookable      Boolean               @default(false)
+  requiresApproval     Boolean               @default(true)
+  
+  // House Rules
+  houseRules           String[]              @default([]) // ["No shoes inside", "Quiet after 10 PM"]
+  
+  // Local Information
+  nearbyAttractions    String[]              @default([]) // ["Beach 5 min walk", "Downtown 10 min drive"]
+  transportation       String[]              @default([]) // ["Bus stop nearby", "Free parking", "Airport shuttle"]
+  
+  // SEO & Marketing
+  metaTitle            String?
+  metaDescription      String?
+  keywords             String[]
+  featured             Boolean               @default(false)
+  popular              Boolean               @default(false)
+  
+  // Status & Management
+  isActive             Boolean               @default(true)
+  isPublished          Boolean               @default(false)
+  sortOrder            Int                   @default(0)
+  
+  // Timestamps
+  createdAt            DateTime              @default(now())
+  updatedAt            DateTime              @updatedAt
+  publishedAt          DateTime?
+  
+  // Relations
+  amenities            RoomCategoryAmenity[]
+  images               RoomCategoryImage[]
+  bookings             RoomCategoryBooking[]
+  rooms                Room[]
+  reviews              RoomCategoryReview[]
+  policies             RoomCategoryPolicy[]
+  seasonalRates        SeasonalRate[]
+  
+  @@map("room_categories")
+}
+
+model RoomCategoryImage {
+  id             String       @id @default(cuid())
+  roomCategoryId String
+  url            String
+  alt            String?
+  isPrimary      Boolean      @default(false)
+  order          Int          @default(0)
+  createdAt      DateTime     @default(now())
+  roomCategory   RoomCategory @relation(fields: [roomCategoryId], references: [id], onDelete: Cascade)
+
+  @@map("room_category_images")
+}
+
+model RoomCategoryBooking {
+  id              String        @id @default(cuid())
+  roomCategoryId  String
+  customerName    String
+  customerEmail   String
+  customerAddress String
+  checkIn         DateTime
+  checkOut        DateTime
+  guests          Int
+  totalAmount     Decimal       @db.Decimal(10, 2)
+  paymentMethod   PaymentMethod
+  paymentStatus   PaymentStatus @default(PENDING)
+  downPayment     Decimal       @db.Decimal(10, 2)
+  remainingAmount Decimal       @db.Decimal(10, 2)
+  status          BookingStatus @default(PENDING)
+  specialRequests String?
+  isCancelled     Boolean       @default(false)
+  cancelledAt     DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  roomCategory    RoomCategory  @relation(fields: [roomCategoryId], references: [id], onDelete: Cascade)
+
+  @@map("room_category_bookings")
+}
+
+model RoomCategoryAmenity {
+  id             String       @id @default(cuid())
+  roomCategoryId String
+  name           String
+  description    String?
+  icon           String?
+  createdAt      DateTime     @default(now())
+  roomCategory   RoomCategory @relation(fields: [roomCategoryId], references: [id], onDelete: Cascade)
+
+  @@map("room_category_amenities")
+}
+
+model RoomCategoryReview {
+  id             String       @id @default(cuid())
+  roomCategoryId String
+  userId         String
+  rating         Int
+  comment        String?
+  isVerified     Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  roomCategory   RoomCategory @relation(fields: [roomCategoryId], references: [id], onDelete: Cascade)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("room_category_reviews")
+}
+
+model RoomCategoryPolicy {
+  id             String       @id @default(cuid())
+  roomCategoryId String
+  policyType     String       // "Cancellation", "House Rules", "Pet Policy"
+  title          String
+  description    String
+  isActive       Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+  roomCategory   RoomCategory @relation(fields: [roomCategoryId], references: [id], onDelete: Cascade)
+
+  @@map("room_category_policies")
+}
+
+model SeasonalRate {
+  id             String       @id @default(cuid())
+  roomCategoryId String
+  seasonName     String       // "Summer", "Winter", "Holiday Season"
+  startDate      DateTime
+  endDate        DateTime
+  basePrice      Decimal      @db.Decimal(10, 2)
+  weekendPrice   Decimal?     @db.Decimal(10, 2)
+  isActive       Boolean      @default(true)
+  createdAt      DateTime     @default(now())
+  roomCategory   RoomCategory @relation(fields: [roomCategoryId], references: [id], onDelete: Cascade)
+
+  @@map("seasonal_rates")
+}
+
+model GalleryImage {
+  id          String   @id @default(cuid())
+  image       String   // This stores the image file path
+  createdAt   DateTime @default(now())
+
+  @@map("gallery_images")
+}
+
+model Banner {
+  id          String   @id @default(cuid())
+  title       String
+  subtitle    String
+  discount    String?
+  description String?
+  location    String?
+  validUntil  DateTime?
+  email       String?
+  phoneNumbers String?
+  images      BannerImage[]
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("banners")
+}
+
+model BannerImage {
+  id        String   @id @default(cuid())
+  bannerId  String
+  image     String   // This stores the image file path
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  banner    Banner   @relation(fields: [bannerId], references: [id], onDelete: Cascade)
+
+  @@map("banner_images")
+}
+
+model Blog {
+  id          String     @id @default(cuid())
+  title       String
+  slug        String     @unique
+  excerpt     String?
+  content     String     @db.Text
+  featuredImage String?
+  authorId    String
+  status      BlogStatus @default(DRAFT)
+  publishedAt DateTime?
+  tags        String[]
+  metaTitle   String?
+  metaDescription String?
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  author      User       @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  images      BlogImage[]
+
+  @@map("blogs")
+}
+
+model BlogImage {
+  id        String   @id @default(cuid())
+  blogId    String
+  image     String   // This stores the image file path
+  alt       String?
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  blog      Blog     @relation(fields: [blogId], references: [id], onDelete: Cascade)
+
+  @@map("blog_images")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+  HOTEL_MANAGER
+}
+
+enum RoomType {
+  SINGLE
+  DOUBLE
+  TRIPLE
+  SUITE
+  DELUXE
+  PRESIDENTIAL
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CREDIT_CARD
+  DEBIT_CARD
+  BANK_TRANSFER
+  PAYPAL
+  STRIPE
+  CASH
+  COD
+  FONEPAY
+}
+
+enum AddressType {
+  HOME
+  WORK
+  BILLING
+  SHIPPING
+}
+
+enum BlogStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}

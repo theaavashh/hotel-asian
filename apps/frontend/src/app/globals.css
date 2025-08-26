@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@import "@repo/tailwind-config";
+@import "@repo/ui/styles.css";
+
+
+@font-face {
+    font-family: 'junicode';
+    src: url('/fonts/junicode/Junicode-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'junicode-bold';
+    src: url('/fonts/junicode/Junicode-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+.junicode {
+    font-family: 'junicode', serif;
+}
+
+.junicode-bold {
+    font-family: 'junicode', serif;
+}
