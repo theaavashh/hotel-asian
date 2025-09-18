@@ -23,6 +23,7 @@ import bannerRoutes from './routes/banners';
 import openingBannerRoutes from './routes/opening-banner';
 import promotionalBannerRoutes from './routes/promotional-banners';
 import blogRoutes from './routes/blogs';
+import aboutUsRoutes from './routes/about-us';
 
 // Initialize Prisma
 const prisma = new PrismaClient();
@@ -115,6 +116,7 @@ app.use('/api/banners', bannerRoutes);
 app.use('/', openingBannerRoutes);
 app.use('/', promotionalBannerRoutes);
 app.use('/api/blogs', blogRoutes);
+app.use('/api/about-us', aboutUsRoutes);
 
 // 404 handler
 app.use('*', (req, res) => {

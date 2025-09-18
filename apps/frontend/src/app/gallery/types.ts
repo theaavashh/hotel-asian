@@ -28,7 +28,7 @@ export const GALLERY_CONFIG: GalleryConfig = {
     FULL_ROW: {
       gridClass: 'col-span-12',
       aspectClass: 'aspect-[16/9]',
-      minHeight: 'max-h-[500px]'
+      minHeight: 'max-h-[800px]'
     },
     // Left half for every 3rd + 1 image (1, 4, 7, 10, 13...)
     LEFT_HALF: {

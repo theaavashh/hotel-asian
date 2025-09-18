@@ -41,7 +41,7 @@ export const RoomSelectionWrapper: React.FC<RoomSelectionWrapperProps> = ({
         setError('Failed to fetch room categories');
       }
     } catch (err) {
-      console.error('Error fetching room categories:', err);
+      // console.error('Error fetching room categories:', err);
       setError('Failed to load room categories');
     } finally {
       setLoading(false);
@@ -53,7 +53,7 @@ export const RoomSelectionWrapper: React.FC<RoomSelectionWrapperProps> = ({
       onRoomSelect(category);
     } else {
       // Default behavior - you can customize this
-      console.log('Selected room category:', category);
+      // console.log('Selected room category:', category);
       // You could navigate to a room details page, open a modal, etc.
     }
   };

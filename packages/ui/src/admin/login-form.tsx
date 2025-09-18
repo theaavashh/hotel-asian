@@ -256,7 +256,7 @@ export const AdminLoginForm: React.FC<AdminLoginFormProps> = ({
         {/* Footer */}
         <div className="text-center">
           <p className="text-xs text-gray-500">
-            © 2025 Hotel Asian. All rights reserved.
+            © 2025 <span className="font-bricolage">Hotel Asian</span>. All rights reserved.
           </p>
         </div>
       </div>

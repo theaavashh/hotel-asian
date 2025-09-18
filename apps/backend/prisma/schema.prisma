@@ -375,7 +375,7 @@ model RoomCategory {
   // Relations
   amenities            RoomCategoryAmenity[]
   images               RoomCategoryImage[]
-  bookings             RoomCategoryBooking[]
+  bookingItems         RoomCategoryBookingItem[]
   rooms                Room[]
   reviews              RoomCategoryReview[]
   policies             RoomCategoryPolicy[]
@@ -399,12 +399,23 @@ model RoomCategoryImage {
 
 model RoomCategoryBooking {
   id              String        @id @default(cuid())
-  roomCategoryId  String
-  customerName    String
-  customerEmail   String
-  customerAddress String
+  // Guest information - aligned with Hotel Asian structure
+  firstName       String
+  lastName        String
+  email           String
+  phone           String?
+  address         String
+  // Legacy fields for backward compatibility
+  customerName    String?       // Will be computed from firstName + lastName
+  customerEmail   String?       // Will be computed from email
+  customerAddress String?       // Will be computed from address
+  // Booking details
   checkIn         DateTime
   checkOut        DateTime
+  checkInTime     String?       // Store time as string (e.g., "14:30")
+  checkOutTime    String?       // Store time as string (e.g., "14:30")
+  adults          Int           @default(1)
+  children        Int           @default(0)
   guests          Int
   totalAmount     Decimal       @db.Decimal(10, 2)
   paymentMethod   PaymentMethod
@@ -413,13 +424,36 @@ model RoomCategoryBooking {
   remainingAmount Decimal       @db.Decimal(10, 2)
   status          BookingStatus @default(PENDING)
   specialRequests String?
+  // Hotel Asian integration fields
+  hotelAsianReservationId String? // Store Hotel Asian reservation ID
+  confirmationNumber      String? // Store confirmation number from Hotel Asian
   isCancelled     Boolean       @default(false)
   cancelledAt     DateTime?
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
-  roomCategory    RoomCategory  @relation(fields: [roomCategoryId], references: [id], onDelete: Cascade)
+  // Relations
+  bookingItems    RoomCategoryBookingItem[]
 
   @@map("room_category_bookings")
+}
+
+model RoomCategoryBookingItem {
+  id              String        @id @default(cuid())
+  bookingId       String
+  roomCategoryId  String
+  selectedRoom    String?       // Store selected room identifier
+  roomPrice       Decimal       @db.Decimal(10, 2) // Price for this specific room
+  adults          Int           @default(1)
+  children        Int           @default(0)
+  guests          Int
+  specialRequests String?       // Room-specific special requests
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  // Relations
+  booking         RoomCategoryBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  roomCategory    RoomCategory        @relation(fields: [roomCategoryId], references: [id], onDelete: Cascade)
+
+  @@map("room_category_booking_items")
 }
 
 model RoomCategoryAmenity {
@@ -600,4 +634,15 @@ enum BlogStatus {
   DRAFT
   PUBLISHED
   ARCHIVED
+}
+
+model AboutUs {
+  id        String   @id @default(cuid())
+  title     String
+  content   String   @db.Text
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("about_us")
 }

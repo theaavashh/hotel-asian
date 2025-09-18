@@ -6,7 +6,11 @@ module.exports = {
     "../../packages/**/src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      fontFamily: {
+        'bricolage': ['var(--font-bricolage-grotesque)', 'sans-serif'],
+      },
+    },
   },
   plugins: [],
 }

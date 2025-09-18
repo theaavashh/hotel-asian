@@ -346,8 +346,8 @@ export default function BannersPage() {
     }
   };
 
-  return (
-    <AdminLayout>
+    return (
+      <AdminLayout>
       <Toaster position="top-right" />
       
       <div className="max-w-6xl mx-auto mt-20">
@@ -388,7 +388,7 @@ export default function BannersPage() {
         <div className="bg-white rounded-lg shadow-sm border border-gray-200 h-[70vh]">
           <div className="p-6 border-b border-gray-200">
             <h3 className="text-lg font-semibold text-gray-900">Existing Banners</h3>
-          </div>
+        </div>
 
           {loading ? (
             <div className="p-12 text-center">
@@ -430,8 +430,8 @@ export default function BannersPage() {
                               <span className="text-sm text-gray-500">+{banner.images.length - 3}</span>
                             </div>
                           )}
-                        </div>
-                        
+                  </div>
+                  
                         {/* Banner Details */}
                         <div className="flex-1">
                           <div className="flex items-center space-x-3 mb-2">
@@ -441,8 +441,8 @@ export default function BannersPage() {
                                 ? 'bg-green-100 text-green-800' 
                                 : 'bg-orange-100 text-orange-800'
                             }`}>
-                              {banner.isActive ? 'Active' : 'Inactive'}
-                            </span>
+                        {banner.isActive ? 'Active' : 'Inactive'}
+                      </span>
                           </div>
                           
                           <p className="text-gray-600 mb-3">{banner.subtitle}</p>
@@ -559,7 +559,7 @@ export default function BannersPage() {
                         className="w-full px-4 py-3 text-base border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         placeholder="Enter banner title..."
                       />
-                    </div>
+          </div>
 
                     <div className="space-y-2">
                       <label className="block text-sm font-medium text-gray-700">
@@ -571,9 +571,9 @@ export default function BannersPage() {
                         rows={3}
                         className="w-full px-4 py-3 text-base border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
                         placeholder="Enter banner subtitle..."
-                      />
-                    </div>
-                  </div>
+          />
+        </div>
+      </div>
 
                   {/* Image Upload */}
                   <div className="space-y-4">

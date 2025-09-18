@@ -12,90 +12,109 @@ export interface AboutUsProps {
 
 export const AboutUs: React.FC<AboutUsProps> = ({ className, imgs }) => {
   return (
-    <div className={`py-20 bg-[#f1ebe4] ${className}`}>
-      <div className="max-w-7xl mx-auto px-4">
-        {/* Top Section - Centered Text */}
-        <div className="text-center mb-20">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-2xl text-gray-600 mb-4 junicode"
-          >
-            Karnali's Premier Hospitality Destination
-          </motion.p>
+    <div className={`py-24 bg-gradient-to-br from-[#f8f6f3] to-[#f1ebe4] ${className}`}>
+      <div className="max-w-8xl mx-auto px-6">
+        
+        {/* Two-Grid Layout with Background Image */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center min-h-[80vh]">
           
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-5xl font-bold text-gray-900 mb-8 junicode"
-          >
-            Hotel Asian
-          </motion.h1>
-          
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-xl max-w-4xl mx-auto leading-relaxed text-justify"
-          >
-            Hotel Asian, Karnali is a premier hospitality destination that showcases the natural beauty and cultural richness of the Karnali region. We offer authentic experiences with a commitment to sustainability and local community engagement. Discover the untouched beauty of Karnali through our warm hospitality and comfortable accommodations, creating memories that will last a lifetime.
-          </motion.p>
-        </div>
-
-        {/* Bottom Section - Image and Text Side by Side */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left Side - Image */}
+          {/* Left Grid - Hero Content with Background Image */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -60 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="relative"
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+            className="relative space-y-8"
           >
-            <div className="aspect-[4/3] bg-gradient-to-br from-amber-100 to-amber-200 rounded-2xl overflow-hidden shadow-2xl">
-              {imgs ? (
-                <img src={imgs} alt="Hotel Asian" className="w-full h-full object-cover" />
-              ) : (
-                <div className="w-full h-full bg-gradient-to-br from-amber-200 via-amber-300 to-amber-400 flex items-center justify-center">
-                  <div className="text-center text-amber-800">
-                    <div className="w-24 h-24 mx-auto mb-4 bg-amber-600 rounded-full flex items-center justify-center">
-                      <span className="text-2xl font-bold">HA</span>
+            {/* Background Image */}
+            <div className="absolute inset-0 -z-10">
+              <div className="aspect-[4/5] bg-gradient-to-br from-gray-100 to-gray-200 rounded-3xl overflow-hidden shadow-2xl">
+                {imgs ? (
+                  <img  
+                    src={imgs} 
+                    alt="Hotel Asian" 
+                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" 
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-gray-200 via-gray-300 to-gray-400 flex items-center justify-center">
+                    <div className="text-center text-gray-600">
+                      <div className="w-32 h-32 mx-auto mb-6 bg-black rounded-full flex items-center justify-center">
+                        <span className="text-4xl font-bold text-white font-bricolage">HA</span>
+                      </div>
+                      <p className="text-lg font-medium">Hotel Asian</p>
                     </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
+            </div>
+
+            {/* Content positioned over the image */}
+            <div className="relative z-10 space-y-8">
+              {/* Subtitle */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                className="inline-block"
+              >
+                <span className="px-4 py-2 bg-black text-white text-sm font-medium tracking-wider uppercase rounded-full">
+                  Karnali's Premier Destination
+                </span>
+              </motion.div>
+
+              {/* Main Title */}
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                className="text-6xl lg:text-7xl font-bold leading-tight"
+              >
+                <span className="font-bricolage text-gray-900">Hotel Asian</span>
+              </motion.h1>
+
+              {/* CTA Button */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
+                className="pt-4"
+              >
+                <Link href="/about">
+                  <motion.button
+                    whileHover={{ scale: 1.05, x: 5 }}
+                    whileTap={{ scale: 0.95 }}
+                    className="group inline-flex items-center bg-black text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:bg-gray-800 shadow-lg hover:shadow-xl"
+                  >
+                    Discover Our Story
+                    <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform duration-300" />
+                  </motion.button>
+                </Link>
+              </motion.div>
             </div>
           </motion.div>
 
-          {/* Right Side - Text Content */}
+          {/* Right Grid - Description Content */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 60 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="space-y-6"
+            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+            className="space-y-8"
           >
-            <h2 className="text-4xl font-bold text-gray-900 junicode">
-              Hotel Asian
-              <span className="block text-3xl font-semibold text-gray-700 mt-2 junicode">
-                Karnali Experience
-              </span>
-            </h2>
-            
-            <p className="text-xl leading-relaxed text-justify">
-              Hotel Asian is a gateway to Karnali's pristine landscapes and authentic cultural experiences, nestled in the heart of this untouched region. Our hotel combines modern comfort with traditional Karnali hospitality, offering guests a unique opportunity to explore the region's natural wonders, local traditions, and warm community spirit. Experience the true essence of Karnali through our dedicated service and authentic local experiences.
-            </p>
-            
-            <Link href="/about">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="inline-flex items-center text-amber-700 hover:text-amber-800 font-semibold text-lg transition-colors group"
-              >
-                Read More
-                <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
-              </motion.button>
-            </Link>
+            {/* Description */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              className="space-y-6"
+            >
+              <p className="text-xl lg:text-2xl leading-relaxed text-gray-700 font-light">
+                A premier hospitality destination that showcases the natural beauty and cultural richness of the Karnali region.
+              </p>
+              
+              <p className="text-lg leading-relaxed text-gray-600">
+                We offer authentic experiences with a commitment to sustainability and local community engagement. Discover the untouched beauty of Karnali through our warm hospitality and comfortable accommodations, creating memories that will last a lifetime.
+              </p>
+            </motion.div>
+
           </motion.div>
         </div>
       </div>

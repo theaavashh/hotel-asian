@@ -10,7 +10,6 @@ export const HotelNavigation = () => {
     { name: 'HOME', href: '/' },
     { name: 'ABOUT US', href: '/about' },
     { name: 'ROOMS & SUITES', href: '/rooms' },
-    { name: 'SERVICES', href: '/services' },
     { name: 'GALLERY', href: '/gallery' },
     { name: 'HOTEL ASIAN DIARIES', href: '/blogs' },
   
@@ -18,43 +17,51 @@ export const HotelNavigation = () => {
 
   return (
     <nav className="bg-white shadow-lg border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6">
+      <div className="max-w-8xl mx-auto px-4 sm:px-6 lg:px-6">
         <div className="flex justify-between items-center h-20">
           {/* Logo Section */}
           <div className="flex-shrink-0">
             <a href="/" className="flex items-center">
               <div className="flex flex-col items-start">
-                <div className="text-left">
-                  <div className="text-lg font-light uppercase tracking-widest text-amber-800">
-                    HOTEL
+                <div className="text-left ml-10">
+                  <div className="text-3xl font-bold uppercase tracking-widest bricolage-grotesque">
+                    HOTEL ASIAN
                   </div>
-                  <div className="text-xl font-serif leading-tight">
-                    ASIAN
-                  </div>
+                  
                 </div>
               </div>
             </a>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:block relative left-32">
-            <div className="ml-10 flex items-baseline space-x-4 ">
+          {/* Desktop Navigation - Centered */}
+          <div className="hidden md:flex flex-1 justify-center">
+            <div className="flex items-baseline space-x-8">
               {navigationItems.map((item) => (
-                <a
+                <motion.a
                   key={item.name}
                   href={item.href}
-                  className="text-gray-600 pr-2 py-2 text-lg font-bold uppercase tracking-wide junicode-bold"
+                  className="text-black py-2 text-xl font-medium uppercase tracking-wide relative group"
+                  whileHover="hover"
+                  initial="initial"
                 >
                   {item.name}
-                </a>
+                  <motion.div
+                    className="absolute bottom-0 left-0 h-0.5 bg-gray-900"
+                    variants={{
+                      initial: { width: 0 },
+                      hover: { width: "100%" }
+                    }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                  />
+                </motion.a>
               ))}
             </div>
           </div>
 
-          {/* Check Rate Button */}
-          <div className="hidden md:block relative left-16">
+          {/* Book Your Stay Button - Right Side */}
+          <div className="hidden md:block mr-8 pr-4">
             <motion.button 
-              className="bg-[#c79949] text-xl text-white px-6 py-3 junicode uppercase tracking-wide shadow-lg relative overflow-hidden group"
+              className="bg-[#c79949] text-white px-6 py-3 font-medium uppercase tracking-wide shadow-md rounded-md relative overflow-hidden group hover:bg-[#b8893f] transition-colors"
             >
               <div className="relative overflow-hidden">
                 <motion.span 
@@ -63,7 +70,7 @@ export const HotelNavigation = () => {
                   whileHover={{ y: -25, opacity: 0 }}
                   transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
                 >
-                  Check Rate
+                  BOOK YOUR STAY
                 </motion.span>
                 <motion.span 
                   className="block absolute top-0 left-0 text-white"
@@ -71,7 +78,7 @@ export const HotelNavigation = () => {
                   whileHover={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
                 >
-                  Check Rate
+                  BOOK YOUR STAY
                 </motion.span>
               </div>
               <motion.div
@@ -109,18 +116,25 @@ export const HotelNavigation = () => {
           <div className="md:hidden">
             <div className="px-1 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t border-gray-100">
               {navigationItems.map((item) => (
-                <a
+                <motion.a
                   key={item.name}
                   href={item.href}
-                  className="text-gray-699 block px-3 py-2 text-base font-medium uppercase tracking-wide"
+                  className="text-black block px-3 py-2 text-base font-medium uppercase tracking-wide relative group"
                   onClick={() => setIsMobileMenuOpen(false)}
+                  whileHover={{ color: "#1f2937" }}
                 >
                   {item.name}
-                </a>
+                  <motion.div
+                    className="absolute bottom-0 left-3 h-0.5 bg-gray-900"
+                    initial={{ width: 0 }}
+                    whileHover={{ width: "calc(100% - 1.5rem)" }}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                  />
+                </motion.a>
               ))}
               <div className="pt-3">
                 <motion.button 
-                  className="w-full bg-[#c79949] text-white px-6 py-3 font-medium uppercase tracking-wide relative overflow-hidden"
+                  className="w-full bg-[#c79949] text-white px-6 py-3 font-medium uppercase tracking-wide rounded-md relative overflow-hidden hover:bg-[#b8893f] transition-colors"
                 >
                   <span className="relative z-9">BOOK YOUR STAY</span>
                   <motion.div

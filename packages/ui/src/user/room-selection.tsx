@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight, ChevronLeft, ChevronRight, Loader2, Square, Users, Bed } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -92,7 +93,7 @@ export const RoomSelection: React.FC<RoomSelectionProps> = ({
   };
 
   return (
-    <div className={`py-20 bg-white ${className}`}>
+    <div className={`py-20 bg-gray-100 ${className}`}>
       <div className="max-w-7xl mx-auto px-4">
         {/* Header Section */}
         <div className="text-center mb-16">
@@ -239,7 +240,10 @@ export const RoomSelection: React.FC<RoomSelectionProps> = ({
 
                       {/* Room Subtitle/Description */}
                       <p className="text-gray-600 mb-4 leading-relaxed">
-                        {category.shortDescription || category.description}
+                        {(category.shortDescription || category.description).length > 100 
+                          ? `${(category.shortDescription || category.description).substring(0, 100)}...`
+                          : (category.shortDescription || category.description)
+                        }
                       </p>
 
                       {/* Border/Divider */}
@@ -268,16 +272,17 @@ export const RoomSelection: React.FC<RoomSelectionProps> = ({
                           {formatPrice(category.basePrice, 'From NPR')}
                         </div>
 
-                        {/* Book Now Button */}
-                        <motion.button
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
-                          onClick={() => onRoomSelect?.(category)}
-                          className="bg-black border border-black rounded-full text-white font-semibold py-2 px-4  transition-colors duration-200 flex items-center group"
-                        >
-                          Book Now
-                          <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                        </motion.button>
+                        {/* Check Rate Button */}
+                        <Link href={`/rooms/${category.id}`}>
+                          <motion.button
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            className="bg-black border border-black rounded-full text-white font-semibold py-2 px-4  transition-colors duration-200 flex items-center group"
+                          >
+                            Check Rate
+                            <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                          </motion.button>
+                        </Link>
                       </div>
                     </div>
                   </motion.div>

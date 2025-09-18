@@ -17,8 +17,8 @@ interface ContactInfo {
 }
 
 const quickLinks: QuickLink[] = [
-  { label: 'Rooms', href: '#' },
-  { label: 'Mystic Diaries', href: '#' },
+  { label: 'Rooms', href: '/rooms' },
+  { label: 'Mystic Diaries', href: '/blogs' },
   { label: 'Services', href: '#' },
   { label: 'Payment', href: '#' },
 ];
@@ -149,7 +149,7 @@ export const Footer = ({ backgroundImage }: FooterProps) => {
         <div className="bg-gray-200 border-t border-gray-300">
           <div className="container mx-auto px-6 py-4">
             <div className="flex flex-col space-y-3 md:space-y-0 md:flex-row md:justify-between md:items-center text-base text-gray-600 text-center md:text-left">
-              <div>© 2025 Hotel Asian. All Rights Reserved.</div>
+              <div>© 2025 <span className="font-bricolage">Hotel Asian</span>. All Rights Reserved.</div>
               <div className="flex flex-col space-y-2 md:space-y-0 md:flex-row md:items-center md:space-x-4">
                 <div className="flex items-center justify-center md:justify-start space-x-4">
                   <a href="#" className="hover:text-gray-800 transition-colors">Terms & Conditions</a>

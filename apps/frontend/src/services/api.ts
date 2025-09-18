@@ -314,6 +314,75 @@ class ApiService {
     });
   }
 
+  // Hotel Asian Booking Methods
+  async getHotelAsianAvailableRooms(checkIn: string, checkOut: string, branchId: number = 1): Promise<ApiResponse<any>> {
+    const hotelAsianApiUrl = process.env.NEXT_PUBLIC_HOTEL_ASIAN_API_URL || 'http://localhost:5002';
+    const apiKey = process.env.NEXT_PUBLIC_HOTEL_ASIAN_API_KEY || 'demo-booking-key-123';
+    
+    try {
+      const response = await axios.get(`${hotelAsianApiUrl}/api/public/rooms/available`, {
+        params: {
+          checkIn,
+          checkOut,
+          branchId,
+          apiKey
+        },
+        timeout: 10000
+      });
+      
+      return {
+        success: true,
+        data: response.data.availableRooms || [],
+        message: 'Available rooms fetched successfully'
+      };
+    } catch (error: any) {
+      console.error('Hotel Asian available rooms error:', error);
+      return {
+        success: false,
+        data: [],
+        message: error.response?.data?.message || 'Failed to fetch available rooms',
+        error: {
+          message: error.response?.data?.message || error.message,
+          code: error.response?.status?.toString()
+        }
+      };
+    }
+  }
+
+  async createHotelAsianBooking(bookingData: any): Promise<ApiResponse<any>> {
+    const hotelAsianApiUrl = process.env.NEXT_PUBLIC_HOTEL_ASIAN_API_URL || 'http://localhost:5002';
+    const apiKey = process.env.NEXT_PUBLIC_HOTEL_ASIAN_API_KEY || 'hotel-asian-api-key-2024';
+    
+    try {
+      const response = await axios.post(`${hotelAsianApiUrl}/api/public/booking`, {
+        ...bookingData,
+        apiKey
+      }, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        timeout: 10000
+      });
+      
+      return {
+        success: true,
+        data: response.data,
+        message: 'Booking created successfully'
+      };
+    } catch (error: any) {
+      console.error('Hotel Asian booking error:', error);
+      return {
+        success: false,
+        data: null,
+        message: error.response?.data?.message || 'Failed to create booking',
+        error: {
+          message: error.response?.data?.message || error.message,
+          code: error.response?.status?.toString()
+        }
+      };
+    }
+  }
+
   async getRoomCategoryBooking(id: string): Promise<ApiResponse<any>> {
     return this.request<ApiResponse<any>>({
       method: 'GET',

@@ -88,6 +88,13 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
       type: 'link'
     },
     {
+      id: 'about-us',
+      href: '/about-us',
+      icon: Building2,
+      label: 'About Us',
+      type: 'link'
+    },
+    {
       id: 'room-categories',
       href: '/room-categories',
       icon: Building,
@@ -119,8 +126,6 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   ];
 
   const featureItems = [
-    { href: '/cash-flow', icon: BarChart3, label: 'Cash Flow' },
-    { href: '/reports', icon: FileText, label: 'Reports' },
     { href: '/settings', icon: Settings, label: 'Settings' },
   ];
 
@@ -135,7 +140,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
               <span className="text-white text-sm font-bold">H</span>
             </div>
             {!sidebarCollapsed && (
-              <span className="text-2xl font-bold text-gray-800">Hotel Asian</span>
+              <span className="text-2xl font-bold text-gray-800 font-bricolage">Hotel Asian</span>
             )}
           </div>
 

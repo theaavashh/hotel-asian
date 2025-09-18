@@ -24,7 +24,7 @@ import {
   Plus,
   CreditCard
 } from 'lucide-react';
-import { Breadcrumbs } from '@repo/ui';
+import { Breadcrumbs } from '../../components/Breadcrumbs';
 import toast, { Toaster } from 'react-hot-toast';
 import AdminLayout from '../../components/AdminLayout';
 

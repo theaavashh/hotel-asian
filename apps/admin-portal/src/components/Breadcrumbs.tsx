@@ -27,10 +27,11 @@ export function Breadcrumbs({ items, className = '' }: BreadcrumbsProps) {
       </Link>
       
       {items.map((item, index) => (
-        <React.Fragment key={index}>
-          <ChevronRight className="w-4 h-4 text-gray-400" />
+        <>
+          <ChevronRight key={`chevron-${index}`} className="w-4 h-4 text-gray-400" />
           {item.href ? (
             <Link 
+              key={`link-${index}`}
               href={item.href}
               className="flex items-center space-x-1 hover:text-gray-900 transition-colors"
             >
@@ -38,12 +39,12 @@ export function Breadcrumbs({ items, className = '' }: BreadcrumbsProps) {
               <span>{item.label}</span>
             </Link>
           ) : (
-            <span className="flex items-center space-x-1 text-gray-900 font-medium">
+            <span key={`span-${index}`} className="flex items-center space-x-1 text-gray-900 font-medium">
               {item.icon && <item.icon className="w-4 h-4" />}
               <span>{item.label}</span>
             </span>
           )}
-        </React.Fragment>
+        </>
       ))}
     </nav>
   );

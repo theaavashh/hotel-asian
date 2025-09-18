@@ -198,21 +198,21 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
   const CheckInSection = ({ isMobile = false }: { isMobile?: boolean }) => (
     <div className={`relative ${isMobile ? 'w-full' : 'flex-1 border-r border-gray-200'}`}>
       <div className={`flex items-center ${isMobile ? 'mb-1' : 'justify-center mb-1'}`}>
-        <Calendar className="w-4 h-4 text-amber-700 mr-2" />
-        <span className="text-amber-800 font-medium text-sm lg:text-base">Check In</span>
+        <Calendar className="w-5 h-5 text-black mr-2" />
+        <span className="text-black font-medium text-base lg:text-lg">Check In</span>
       </div>
       <button
         onClick={() => openDatePicker('checkIn')}
-        className={`text-amber-900 font-semibold bg-transparent outline-none w-full text-center hover:text-amber-700 transition-colors ${
+        className={`text-black font-semibold bg-transparent outline-none w-full text-center hover:text-gray-700 transition-colors ${
           isMobile 
-            ? 'text-base border-2 border-amber-200 rounded-lg py-3 px-4 hover:border-amber-300' 
-            : 'text-sm lg:text-base border-none py-1'
+            ? 'text-lg border-2 border-amber-200 rounded-lg py-3 px-4 hover:border-amber-300' 
+            : 'text-base lg:text-lg border-none py-1'
         }`}
       >
         {dateRange.checkIn ? new Date(dateRange.checkIn).toLocaleDateString() : 'Select date'}
       </button>
       {uiState.focusedField === 'checkIn' && (
-        <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-amber-600" />
+        <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-black" />
       )}
     </div>
   );
@@ -220,21 +220,21 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
   const CheckOutSection = ({ isMobile = false }: { isMobile?: boolean }) => (
     <div className={`relative ${isMobile ? 'w-full' : 'flex-1 border-r border-gray-200'}`}>
       <div className={`flex items-center ${isMobile ? 'mb-1' : 'justify-center mb-1'}`}>
-        <Calendar className="w-4 h-4 text-amber-700 mr-2" />
-        <span className="text-amber-800 font-medium text-sm lg:text-base">Check Out</span>
+        <Calendar className="w-5 h-5 text-black mr-2" />
+        <span className="text-black font-medium text-base lg:text-lg">Check Out</span>
       </div>
       <button
         onClick={() => openDatePicker('checkOut')}
-        className={`text-amber-900 font-semibold bg-transparent outline-none w-full text-center hover:text-amber-700 transition-colors ${
+        className={`text-black font-semibold bg-transparent outline-none w-full text-center hover:text-gray-700 transition-colors ${
           isMobile 
-            ? 'text-base border-2 border-amber-200 rounded-lg py-3 px-4 hover:border-amber-300' 
-            : 'text-sm lg:text-base border-none py-1'
+            ? 'text-lg border-2 border-amber-200 rounded-lg py-3 px-4 hover:border-amber-300' 
+            : 'text-base lg:text-lg border-none py-1'
         }`}
       >
         {dateRange.checkOut ? new Date(dateRange.checkOut).toLocaleDateString() : 'Select date'}
       </button>
       {uiState.focusedField === 'checkOut' && (
-        <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-amber-600" />
+        <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-black" />
       )}
     </div>
   );
@@ -247,16 +247,16 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
       onClick={openGuestSelector}
     >
       <div className={`flex items-center ${isMobile ? 'mb-1' : 'justify-center mb-1'}`}>
-        <Users className="w-4 h-4 text-amber-700 mr-2" />
-        <span className="text-amber-800 font-medium text-sm lg:text-base">Guests</span>
+        <Users className="w-5 h-5 text-black mr-2" />
+        <span className="text-black font-medium text-base lg:text-lg">Guests</span>
       </div>
-      <div className={`text-amber-900 font-semibold text-center ${
-        isMobile ? 'text-base' : 'text-sm lg:text-base'
+      <div className={`text-black font-semibold text-center ${
+        isMobile ? 'text-lg' : 'text-base lg:text-lg'
       }`}>
         {totalGuests} Guest{totalGuests > 1 ? 's' : ''}
       </div>
       {uiState.focusedField === 'guests' && (
-        <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-amber-600" />
+        <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-black" />
       )}
     </div>
   );
@@ -269,7 +269,7 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
       className={`bg-black text-white font-semibold transition-all duration-300 shadow-lg hover:shadow-xl rounded-lg ${
         isMobile 
           ? 'w-full py-4 px-6 text-lg' 
-          : 'w-full py-2 px-4 text-sm lg:text-base'
+          : 'w-full py-2 px-4 text-base lg:text-lg'
       }`}
     >
       Check Availability
@@ -292,7 +292,7 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
       <CheckInSection />
       <CheckOutSection />
       <GuestSection />
-      <div className="flex-1 p-1 flex items-center justify-center">
+      <div className="flex-1 p-1 pr-6 flex items-center justify-center">
         <CheckAvailabilityButton />
       </div>
     </div>
@@ -319,7 +319,7 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
             {/* Header */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-amber-600 rounded-full flex items-center justify-center">
+                <div className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
                   <Users className="w-5 h-5 text-white" />
                 </div>
                 <h4 className="text-xl font-semibold text-gray-900">Select guests</h4>
@@ -347,7 +347,7 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
                     className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${
                       guestCounts.adults <= 1
                         ? 'border-gray-200 text-gray-300 cursor-not-allowed'
-                        : 'border-amber-200 text-amber-600 hover:border-amber-300'
+                        : 'border-black text-black hover:bg-black hover:text-white'
                     }`}
                   >
                     <span className="text-lg font-medium">−</span>
@@ -359,7 +359,7 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
                     className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${
                       guestCounts.adults >= 10
                         ? 'border-gray-200 text-gray-300 cursor-not-allowed'
-                        : 'border-amber-200 text-amber-600 hover:border-amber-300'
+                        : 'border-black text-black hover:bg-black hover:text-white'
                     }`}
                   >
                     <span className="text-lg font-medium">+</span>
@@ -382,7 +382,7 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
                     className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${
                       guestCounts.children <= 0
                         ? 'border-gray-200 text-gray-300 cursor-not-allowed'
-                        : 'border-amber-200 text-amber-600 hover:border-amber-300'
+                        : 'border-black text-black hover:bg-black hover:text-white'
                     }`}
                   >
                     <span className="text-lg font-medium">−</span>
@@ -394,7 +394,7 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
                     className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${
                       guestCounts.children >= 8
                         ? 'border-gray-200 text-gray-300 cursor-not-allowed'
-                        : 'border-amber-200 text-amber-600 hover:border-amber-300'
+                        : 'border-black text-black hover:bg-black hover:text-white'
                     }`}
                   >
                     <span className="text-lg font-medium">+</span>
@@ -417,7 +417,7 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
                     className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${
                       guestCounts.rooms <= 1
                         ? 'border-gray-200 text-gray-300 cursor-not-allowed'
-                        : 'border-amber-200 text-amber-600 hover:border-amber-300'
+                        : 'border-black text-black hover:bg-black hover:text-white'
                     }`}
                   >
                     <span className="text-lg font-medium">−</span>
@@ -429,7 +429,7 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
                     className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors ${
                       guestCounts.rooms >= 5
                         ? 'border-gray-200 text-gray-300 cursor-not-allowed'
-                        : 'border-amber-200 text-amber-600 hover:border-amber-300'
+                        : 'border-black text-black hover:bg-black hover:text-white'
                     }`}
                   >
                     <span className="text-lg font-medium">+</span>
@@ -450,7 +450,7 @@ export const AvailabilityChecker: React.FC<AvailabilityCheckerProps> = ({ classN
             <div className="mt-3 text-center">
               <button
                 onClick={closeGuestSelector}
-                className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 rounded-lg font-medium transition-colors"
+                className="bg-black hover:bg-gray-800 text-white px-8 py-3 rounded-lg font-medium transition-colors"
               >
                 Done
               </button>

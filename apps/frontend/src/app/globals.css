@@ -24,3 +24,7 @@
 .junicode-bold {
     font-family: 'junicode', serif;
 }
+
+.bricolage-grotesque {
+    font-family: var(--font-bricolage-grotesque), sans-serif;
+}
